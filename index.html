@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Engine | Discovery Redefined</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+        }
+
+        .search-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .search-bar-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .refine-section {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 20px;
+            display: none;
+        }
+
+        .refine-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .job-card:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .job-salary {
+            color: #10b981;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .job-company {
+            color: var(--text-dim);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .job-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: #818cf8;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .job-summary {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            margin: 40px 0;
+            color: var(--text-dim);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-dim);
+        }
+        .search-results-info {
+            margin-bottom: 20px;
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .keyword-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Job Search</h1>
+            <p class="subtitle">Discover your next career move with natural language</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-bar-group">
+                <input type="text" id="searchInput" placeholder="e.g. 'Senior software engineer in New York'">
+                <button class="btn" onclick="performSearch()">Search</button>
+            </div>
+            
+            <div id="resultsInfo" class="search-results-info">
+                <p style="font-size: 0.85rem; color: var(--text-dim);">Detected Keywords:</p>
+                <div id="keywordPills" class="keyword-pills"></div>
+            </div>
+
+            <div id="refineContainer" class="refine-section">
+                <p class="refine-title">✨ Conversational Refinement</p>
+                <div class="search-bar-group">
+                    <input type="text" id="refineInput" placeholder="e.g. 'only remote' or 'above 100k'">
+                    <button class="btn" style="background: #a855f7;" onclick="performRefine()">Refine Results</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loader" class="loader">Analyzing jobs...</div>
+        
+        <div id="jobGrid" class="job-grid">
+            <div class="empty-state">Start searching to find your dream job</div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuery = '';
+
+        async function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (!query) return;
+            
+            currentQuery = query;
+            showLoading(true);
+            updateKeywords(query);
+            
+            try {
+                const response = await fetch(`/api/search?query=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                renderJobs(data.results);
+                document.getElementById('refineContainer').style.display = 'block';
+                document.getElementById('resultsInfo').style.display = 'flex';
+            } catch (error) {
+                console.error('Search failed:', error);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function performRefine() {
+            const instruction = document.getElementById('refineInput').value;
+            if (!instruction) return;
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch(`/api/refine?query=${encodeURIComponent(currentQuery)}&instruction=${encodeURIComponent(instruction)}`);
+                const data = await response.json();
+                renderJobs(data.results);
+            } catch (error) {
+                console.error('Refinement failed:', error);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function updateKeywords(query) {
+            const pills = document.getElementById('keywordPills');
+            pills.innerHTML = '';
+            const words = query.toLowerCase().split(' ').filter(w => w.length > 2);
+            words.forEach(w => {
+                const p = document.createElement('div');
+                p.className = 'pill';
+                p.innerHTML = `<span>#</span>${w}`;
+                pills.appendChild(p);
+            });
+        }
+
+        function renderJobs(jobs) {
+            const grid = document.getElementById('jobGrid');
+            grid.innerHTML = '';
+            
+            if (jobs.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <p style="font-size: 1.5rem; margin-bottom: 10px;">🔍 No direct matches found</p>
+                        <p>We couldn't find exact matches in our current sample. Try broadening your keywords or removing location constraints.</p>
+                    </div>`;
+                return;
+            }
+            
+            jobs.forEach((job, index) => {
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">${job.title}</div>
+                            <div class="job-company">${job.company}</div>
+                        </div>
+                        <div class="job-salary">${job.salary}</div>
+                    </div>
+                    <div class="job-tags">
+                        <span class="tag">${job.type}</span>
+                        <span class="tag">${job.location}</span>
+                        <span class="tag">${job.commitment}</span>
+                    </div>
+                    <div class="job-summary">${job.summary.substring(0, 180)}${job.summary.length > 180 ? '...' : ''}</div>
+                    <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+                        <a href="${job.apply_url}" target="_blank" class="btn" style="padding: 10px 24px; font-size: 0.9rem; text-decoration: none; display: inline-block;">Apply Now</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showLoading(show) {
+            document.getElementById('loader').style.display = show ? 'block' : 'none';
+            if (show) document.getElementById('jobGrid').innerHTML = '';
+        }
+
+        // Allow Enter key to search
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+        document.getElementById('refineInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performRefine();
+        });
+    </script>
+</body>
+</html>
